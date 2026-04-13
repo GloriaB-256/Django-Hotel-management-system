@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% load humanize%}
+
+{% block title %}The rooms page {% endblock %}
+
+{% block mainbody %}
+
+<div class="container">
+    <form method="POST" novalidate>
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit</button>
+
+    </form> 
+</div>
+
+{% endblock %}
+
+

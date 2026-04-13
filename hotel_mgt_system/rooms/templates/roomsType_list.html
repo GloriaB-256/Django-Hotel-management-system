@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+    {% block title %}
+        Room Category List
+    {% endblock  %}
+
+    {% block mainbody %}
+    
+    <div class=" container table-responsive">
+        <table class="table table-responsive-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Room Name</th>
+                    <th>Price</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- The context variable used here should be the same as that defined in the views -->
+                {% for each in roomType %}
+                <tr>
+                    <td class="fw-semibold">{{ each.id }}</td>
+                    <td class="fw-semibold">{{ each.name }}</td>
+                    <td class="fw-semibold">{{ each.price }}</td>
+                    <td class="text-center">
+                        <a href="#" ></a>
+                       
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+    {% endblock  %} 
