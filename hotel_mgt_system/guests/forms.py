@@ -12,7 +12,7 @@ class GuestForm(forms.ModelForm):
             'contact':{'required': 'Oops you missed to add your contact.'},
             'email':{'required': 'Please add your email address as well.'},
             'room_type':{'required': 'You may need to add the room type. '},
-            'registered_date':{'required': 'Hey, you forgot to add the date as well!'}
+            'registered_date':{'required': 'Hey, you forgot to add the date as well !'}
 
         }
 

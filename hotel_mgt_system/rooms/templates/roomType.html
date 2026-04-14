@@ -1,27 +1,30 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %} Room Types {% endblock %}
 
 {% block mainbody %}
 
 <div class="container w-25 mt-4">
-    <h5>This records the room types / categories available. </h5><br>
-    <div class="card shadow-bg">
-    <div class="bg-primary rounded-top" style="height: 12px;"></div>
+    <h5>Room Categories . </h5><br>
+    <div class="card shadow-lg">
+        <div class="bg-primary rounded-top" style="height: 20px;"></div>
 
-    <div class="card-body">
-    
-           <form action="" method="POST" novalidate>
-        {% csrf_token %}
+        <div class="card-body">
 
-        {{ form.as_p }}
+            <form action="" method="POST" novalidate>
+                {% csrf_token %}
 
-        <button type="submit">Submit</button>
+                {{ form | crispy }}
 
-    </form>
+                <div class="d-grid">
+                    <button class="btn btn-primary" type="submit">Submit</button>
+                </div>
+
+            </form>
+        </div>
     </div>
-</div>
-   
+
 </div>
 
 {% endblock %}

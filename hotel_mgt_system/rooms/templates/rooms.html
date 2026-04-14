@@ -5,27 +5,28 @@
 {% block title %}The rooms page {% endblock %}
 
 {% block mainbody %}
- 
+
 <div class="container w-25 mt-4">
-    <h5>This records details about the rooms available. </h5><br>
-    <div class="card shadow-sm">
-    <div class="bg-primary rounded-top" style="height: 12px;"></div>
+    <h5>Form used to add a Room. </h5><br>
+    <div class="card shadow-lg">
+        <div class="bg-primary rounded-top" style="height: 20px;"></div>
 
-    <div class="card-body">
-    
-         <form method="POST" novalidate>
-        {% csrf_token %}
+        <div class="card-body">
 
-        {{ form | crispy }}
+            <form method="POST" novalidate>
+                {% csrf_token %}
 
-        <button type="submit">Submit</button>
+                {{ form | crispy }}
 
-    </form> 
+
+                <div class="d-grid">
+                    <button class="btn btn-primary" type="submit">Submit</button>
+                </div>
+
+            </form>
+        </div>
     </div>
-</div>
-    
+
 </div>
 
 {% endblock %}
-
-
