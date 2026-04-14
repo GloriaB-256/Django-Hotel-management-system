@@ -1,10 +1,14 @@
-{% extends 'base.html' %}
-
-{% block title %} Room_Type list {% endblock %}
-
+{% extends 'base.html' %} {% block title %} Room_Type list {% endblock %} 
 {% block mainbody %}
-<div class="table-responsive container">
-  <table class="table table-hover align-middle mb-0">
+<div class="table-responsive container w-50 mt-4">
+  <h5>This displays full details about the available rooms.</h5>
+  <br />
+<div class="card shadow-sm">
+    <div class="bg-primary rounded-top" style="height: 12px;"></div>
+
+    <div class="card-body">
+        <!-- your table -->
+         <table class="table table-hover align-middle mb-0">
     <thead>
       <tr>
         <th scope="col">ID</th>
@@ -26,5 +30,8 @@
       {% endfor %}
     </tbody>
   </table>
+    </div>
 </div>
+  
+  </div>
 {% endblock %}

@@ -4,15 +4,24 @@
 
 {% block mainbody %}
 
-<div class="container">
-    <form action="" method="POST">
+<div class="container w-25 mt-4">
+    <h5>This records the room types / categories available. </h5><br>
+    <div class="card shadow-bg">
+    <div class="bg-primary rounded-top" style="height: 12px;"></div>
+
+    <div class="card-body">
+    
+           <form action="" method="POST" novalidate>
         {% csrf_token %}
 
         {{ form.as_p }}
 
         <button type="submit">Submit</button>
 
-    </form> 
+    </form>
+    </div>
+</div>
+   
 </div>
 
 {% endblock %}

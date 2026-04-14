@@ -59,3 +59,6 @@ def roomsEdit(request, room_id):
 
 def basepage(request):
     return render(request, 'base.html')
+
+
+

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}The guests page {% endblock %}
+
+{% block mainbody %}
+<div class="container w-25 mt-4">
+    <h5>This is to record details about our guests. </h5><br>
+    <div class="card shadow-sm">
+        <div class="bg-success rounded-top" style="height: 12px;"></div>
+
+        <div class="card-body">
+            
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,20 +1,29 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
-{% load humanize%}
 
 {% block title %}The rooms page {% endblock %}
 
 {% block mainbody %}
+ 
+<div class="container w-25 mt-4">
+    <h5>This records details about the rooms available. </h5><br>
+    <div class="card shadow-sm">
+    <div class="bg-primary rounded-top" style="height: 12px;"></div>
 
-<div class="container">
-    <form method="POST" novalidate>
+    <div class="card-body">
+    
+         <form method="POST" novalidate>
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {{ form | crispy }}
 
         <button type="submit">Submit</button>
 
     </form> 
+    </div>
+</div>
+    
 </div>
 
 {% endblock %}

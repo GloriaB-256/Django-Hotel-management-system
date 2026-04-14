@@ -12,25 +12,74 @@
 </head>
 
 <body>
-    <div >
+    <div>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
                 <span class="navbar-brand"> <i class="bi bi-houses"></i> Hotel Room Management</span>
 
                 <div class="collapse navbar-collapse">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="bi bi-door-open"></i> Rooms</a>
+                        <li class="nav-item me-3">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-door-open"></i>Rooms
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                    <li><a class="dropdown-item" href="{% url 'room' %}">Rooms</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'rooms_list' %}">Rooms List</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'roomType' %}">Room Types</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'roomsType_list' %}">Room Types List</a></li>
+                                   
+                                </ul>
+                            </div>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="bi bi-people"></i> Guests</a>
+
+                        <li class="nav-item me-3">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-people"></i>Guests
+                                    
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                    <li><a class="dropdown-item" href="{% url 'guest' %}">Guests</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'guestList' %}">Guests List</a></li>
+                                   
+                                </ul>
+                            </div>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="bi bi-currency-exchange"></i> Payments</a>
+
+                        
+                        <li class="nav-item me-3">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i
+                                        class="bi bi-currency-exchange"></i>
+                                    Payments
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <a class="dropdown-item" href="#">Action</a>
+                                    <a class="dropdown-item" href="#">Another action</a>
+                                    <a class="dropdown-item" href="#">Something else here</a>
+                                </div>
+                            </div>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="bi bi-journal-richtext"></i> Reports</a>
+                        <li class="nav-item me-3">
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i
+                                        class="bi bi-journal-richtext"></i>
+                                    Reports
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                    <a class="dropdown-item" href="#">Action</a>
+                                    <a class="dropdown-item" href="#">Another action</a>
+                                    <a class="dropdown-item" href="#">Something else here</a>
+                                </div>
+                            </div>
                         </li>
+
                     </ul>
                 </div>
             </div>
