@@ -8,7 +8,7 @@ def guestpage(request):
         form = GuestForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('/guest')
+            return redirect('/guestsguest')
     else:
         form = GuestForm()
 
