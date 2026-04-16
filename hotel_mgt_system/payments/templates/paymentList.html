@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}PAYMENTS LIST {% endblock %}
+
+{% block mainbody %}
+<div class="table-responsive container w-75 mt-4">
+     <h5>This displays Payments made.</h5>
+    <br />
+    <div class="card shadow-md">
+        <div class="bg-warning" rounded-top style="height: 12px;"></div>
+        <div class="card-body">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Guest_name</th>
+                        <th scope="col">Amount Paid</th>
+                        <th scope="col">Payment Type</th>
+                        <th scope="col">Payment Date</th>
+                        <th scope="col">Room Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for each in payments %}
+                    <tr>
+                        <td>{{ each.id }}</td>
+                        <td>{{ each.guest_name }}</td>
+                        <td>{{ each.Paid | floatformat:2 | intcomma }}</td>
+                        <td>{{ each.payment_type }}</td>
+                        <td>{{ each.payment_date | date:"d-m-Y g:ia" }}</td>
+                        <td>{{ each.room_number }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+   
+
+
+</div>
+
+
+
+
+
+{% endblock %}

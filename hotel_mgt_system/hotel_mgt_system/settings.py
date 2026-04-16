@@ -112,7 +112,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Africa/Kampala'
 
 USE_I18N = True
 
@@ -126,3 +126,6 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR/ "static"]
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5',
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
+
+# This is to enablenus customize login ( the app name . name of the model)
+AUTH_USER_MODEL = 'staff.Staff'

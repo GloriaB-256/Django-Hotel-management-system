@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load humanize %}
 
 {% block title %}
 Room Category List
@@ -30,7 +31,7 @@ Room Category List
             <tr>
                 <td class="fw-semibold">{{ each.id }}</td>
                 <td class="fw-semibold">{{ each.name }}</td>
-                <td class="fw-semibold">{{ each.price }}</td>
+                <td class="fw-semibold">{{ each.price | floatformat:2 | intcomma }}</td>
                 <td class="text-center">
                     <a href="#"></a>
 

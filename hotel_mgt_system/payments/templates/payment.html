@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}PAYMENTS {% endblock %}
+
+{% block mainbody %}
+<div class="container w-25 mt-4">
+    <h5>Make Payments. </h5><br>
+    <div class="card shadow-lg">
+        <div class="bg-warning rounded-top" style="height: 20px;"></div>
+
+        <div class="card-body">
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                {{ form | crispy }}
+
+                <div class="d-grid">
+                     <button class="btn btn-warning" type="submit">Submit</button>
+                </div>
+
+               
+            </form>
+        </div>
+    </div>
+
+</div>
+ 
+
+{% endblock %}

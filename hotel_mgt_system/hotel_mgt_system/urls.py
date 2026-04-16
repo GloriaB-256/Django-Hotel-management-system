@@ -16,10 +16,26 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from staff.views import loginpage, register
+from payments.views import paymentpage, paymentList
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('rooms.urls')),
-    path('guests', include('guests.urls'))
+    path('guests', include('guests.urls')),
+    path('login/', loginpage, name='login'),
+    path('register/', register, name='register'),
+    path('/payment', paymentpage, name='payment_page'),
+    path('/paymentList', paymentList, name='payment_list'),
+
+
+
+
+    #path('login', loginpage, name=loginpage),
+    #path('register', register, name=register),
+    #path('payment', paymentpage, name=paymentpage),
+    #path('paymentList', paymentList, name=paymentList)
+    
 ]
 
