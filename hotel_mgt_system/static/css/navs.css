@@ -1,0 +1,44 @@
+
+/* button styling */
+.nav-btn {
+    color: white;
+    border: none;
+    padding: 8px 15px;
+}
+
+/* Rooms - Blue */
+.rooms-btn {
+    background-color: #0d6efd;
+}
+
+/* Guests - Green */
+.guests-btn {
+    background-color: #198754;
+}
+
+/* Payments - Orange */
+.payments-btn {
+    background-color: #fd7e14;
+}
+
+/* Reports - Purple */
+.reports-btn {
+    background-color: #6f42c1;
+}
+
+/* Hover effect  */
+.nav-btn:hover {
+    opacity: 0.8;
+}
+
+
+.nav-btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.active-nav {
+    border: 2px solid white;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+}

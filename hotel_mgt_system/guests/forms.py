@@ -54,25 +54,42 @@ class GuestForm(forms.ModelForm):
 
         }
 
-
-
-
-
-
-
-
-
+           #------------- these are the validations i added............
 
     def clean_first_name(self):
         first_name = self.cleaned_data['first_name']
+
         if len(first_name) < 3:
             raise forms.ValidationError('Hey, the name should be more than 2 characters.')
-        
+
+        if any(char.isdigit() for char in first_name):
+            raise forms.ValidationError('First name should not contain numbers.')
+
         return first_name
-    
+
+
     def clean_last_name(self):
         last_name = self.cleaned_data['last_name']
+
         if len(last_name) < 3:
-            raise forms.ValidationError('Hey, the name should be more than 2 characters.')
-        
+             raise forms.ValidationError('Hey, the name should be more than 2 characters.')
+
+        if any(char.isdigit() for char in last_name):
+            raise forms.ValidationError('Last name should not contain numbers.')
+
         return last_name
+
+
+    def clean_contact(self):
+        contact = self.cleaned_data['contact']
+
+        if not contact.startswith('+256'):
+             raise forms.ValidationError('Phone number must start with +256.')
+
+        if len(contact) != 13:
+            raise forms.ValidationError('Phone number must be exactly 13 characters.')
+
+        if not contact[1:].isdigit():
+            raise forms.ValidationError('Phone number must not contain letters.')
+
+        return contact
