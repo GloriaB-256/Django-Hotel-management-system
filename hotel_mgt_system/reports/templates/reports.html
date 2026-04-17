@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}
+REPORTS
+{% endblock %}
+
+{% block mainbody %}
+
+<div class="container w-50">
+    <h2>Reports Dashboard</h2>
+    <br>
+    <br>
+    <!----- This is the search field ----->
+    <form method="GET" class="row mb-4">
+
+        <div class="col-md-4">
+            <label>From:</label>
+            <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+        </div>
+
+        <div class="col-md-4">
+            <label>To:</label>
+            <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+                Filter
+            </button>
+        </div>
+
+    </form>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>Total Revenue</h5>
+                <h3>{{ total_revenue |floatformat:2|intcomma }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>Today's Revenue</h5>
+                <h3>{{ today_total }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow">
+                <h5>Monthly Revenue</h5>
+                <h3>{{ month_total }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <div class="card p-3 shadow">
+                <h5>Total Rooms</h5>
+                <h3>{{ total_rooms }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <div class="card p-3 shadow">
+                <h5>Total Guests</h5>
+                <h3>{{ total_guests }}</h3>
+            </div>
+        </div>
+
+    </div>
+    <br>
+    <br>
+
+    <!-- THE TABLES -->
+     <table class="table">
+    <thead>
+        <tr>
+            <th>Guest</th>
+            <th>Amount (UGX)</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.guest_name }}</td>
+            <td>{{ payment.Paid | floatformat:2 | intcomma }}</td>
+            <td>{{ payment.payment_date|date:"d-m-Y g:ia" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</div>
+
+{% endblock %}

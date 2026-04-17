@@ -28,6 +28,7 @@ urlpatterns = [
     path('register/', register, name='register'),
     path('/payment', paymentpage, name='payment_page'),
     path('/paymentList', paymentList, name='payment_list'),
+    path('reports/', include('reports.urls')),
 
 
 
